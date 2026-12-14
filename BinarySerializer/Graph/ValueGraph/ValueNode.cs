@@ -414,12 +414,15 @@ namespace BinarySerialization.Graph.ValueGraph
 
         private LazyBinarySerializationContext lbsc;
 
+        internal virtual ValueNode ContextParentNode => Parent;
+
+        internal virtual BinarySerializationContext ContextParentContext => Parent?.CreateLazySerializationContext();
+
         internal LazyBinarySerializationContext CreateLazySerializationContext()
         {
             if (lbsc == null)
             {
-                var lazyContext = new Lazy<BinarySerializationContext>(CreateSerializationContext);
-                lbsc = new LazyBinarySerializationContext(lazyContext);
+                lbsc = new LazyBinarySerializationContext(this);
             }
 
             return lbsc;

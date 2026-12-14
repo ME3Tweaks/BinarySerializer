@@ -102,6 +102,10 @@ namespace BinarySerialization.Graph.ValueGraph
             return EncodingCallback();
         }
 
+        internal override ValueNode ContextParentNode => Children.FirstOrDefault()?.Parent;
+
+        internal override BinarySerializationContext ContextParentContext => null;
+
         protected override BinarySerializationContext CreateSerializationContext()
         {
             var parent = Children.FirstOrDefault()?.Parent;

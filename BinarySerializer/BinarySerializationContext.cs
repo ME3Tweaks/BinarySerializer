@@ -91,23 +91,18 @@ namespace BinarySerialization
         /// <returns></returns>
         public T FindAncestor<T>() where T : class
         {
-            var parentValue = ParentValue;
-            var parentType = ParentType;
-            var parentContext = ParentContext;
-
-            while (parentType != typeof(T))
+            var current = this;
+            while (current != null)
             {
-                if (parentContext == null)
+                if (current.ParentType == typeof(T))
                 {
-                    return null;
+                    return (T) current.ParentValue;
                 }
 
-                parentValue = parentContext.ParentValue;
-                parentType = parentContext.ParentType;
-                parentContext = parentContext.ParentContext;
+                current = current.ParentContext;
             }
 
-            return (T) parentValue;
+            return null;
         }
     }
 }
